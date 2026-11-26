@@ -58,7 +58,6 @@ const MAX_ACTIVE_BOOK_RESERVATIONS = 10;
 const MAX_PENDING_BOOK_REQUESTS = 10;
 const READING_ROOM_SEATS = 60;
 const READING_ROOM_MAX_SELECTED_SEATS = 4;
-const PRIMARY_ADMIN_EMAIL = "umjunsick6015@gmail.com";
 const BOOK_CATEGORIES = ["자기계발", "진로/취업", "소설", "인문", "경제", "IT", "에세이", "만화"];
 const CURATED_CATEGORY_BOOKS = {
   "자기계발": [
@@ -2503,7 +2502,6 @@ function getFilteredAdminUsers() {
     const matchesQuery = !query || [member.login_id, member.name, member.email]
       .some((value) => String(value || "").toLocaleLowerCase("ko-KR").includes(query));
     const normalizedRole = member.is_primary_admin || member.role === "owner"
-      || String(member.email || "").toLocaleLowerCase() === PRIMARY_ADMIN_EMAIL
       ? "owner"
       : member.role;
     return matchesQuery && (adminUserFilterState.role === "all" || normalizedRole === adminUserFilterState.role);
@@ -2542,8 +2540,7 @@ function renderAdminUserPage() {
   const startIndex = (adminUserPage - 1) * ADMIN_PAGE_SIZE;
   const visibleMembers = filteredMembers.slice(startIndex, startIndex + ADMIN_PAGE_SIZE);
   target.innerHTML = visibleMembers.map((member) => {
-    const isPrimaryAdmin = Boolean(member.is_primary_admin) || member.role === "owner"
-      || String(member.email || "").trim().toLocaleLowerCase() === PRIMARY_ADMIN_EMAIL;
+    const isPrimaryAdmin = Boolean(member.is_primary_admin) || member.role === "owner";
     return `
     <tr>
       <td>${escapeHTML(member.login_id || "-")}</td>
@@ -5300,7 +5297,7 @@ function initMyPage() {
       <div class="user-card">
         <div class="user-avatar">${escapeHTML(user.name.slice(0, 1).toUpperCase())}</div>
         <div><strong>${escapeHTML(user.name)}</strong><span>${escapeHTML(user.email)}</span></div>
-        <small>가입일 ${formatDate(user.createdAt || new Date())} · ${isAdminUser(user) ? String(user.email).toLocaleLowerCase() === PRIMARY_ADMIN_EMAIL || user.role === "owner" ? "최고 관리자" : "부관리자" : "도서관 회원"}</small>
+        <small>가입일 ${formatDate(user.createdAt || new Date())} · ${isAdminUser(user) ? user.role === "owner" ? "최고 관리자" : "관리자" : "도서관 회원"}</small>
       </div>
     `;
   }

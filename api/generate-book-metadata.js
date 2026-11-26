@@ -233,7 +233,7 @@ module.exports = async function handler(request, response) {
     const retryable = apiResponse.status === 429 || apiResponse.status >= 500;
     const status = apiResponse.status === 429 ? 429 : (retryable ? 503 : 502);
     return response.status(status).json({
-      message: result.error?.message || "Gemini API 요청에 실패했습니다.",
+      message: "도서 정보 생성 요청에 실패했습니다. 잠시 후 다시 시도해 주세요.",
       retryable,
       upstreamStatus: apiResponse.status,
       enrichment: { status: "failed", reason: "ai_upstream_error" },
@@ -259,7 +259,13 @@ module.exports = async function handler(request, response) {
     const usedFallback = metadata.description === sourceDescription
       || metadata.shortDescription === genericDescription;
     const payload = {
-      ...metadata,
+      author: String(metadata.author || author).slice(0, 120),
+      publisher: String(metadata.publisher || "").slice(0, 120),
+      publishedDate: /^\d{4}-\d{2}-\d{2}$/.test(metadata.publishedDate || "") ? metadata.publishedDate : "",
+      category: BOOK_CATEGORIES.includes(metadata.category) ? metadata.category : (category || "인문"),
+      keywords: Array.isArray(metadata.keywords) ? metadata.keywords.filter((value) => typeof value === "string").slice(0, 6).map((value) => value.slice(0, 80)) : [],
+      description: String(metadata.description).slice(0, 2000),
+      shortDescription: String(metadata.shortDescription).slice(0, 300),
       enrichment: {
         status: usedFallback ? "partial" : "complete",
         reason: usedFallback ? "incomplete_ai_description_repaired" : null,

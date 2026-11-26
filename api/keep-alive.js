@@ -4,7 +4,10 @@ module.exports = async function handler(request, response) {
   response.setHeader("Cache-Control", "no-store, max-age=0");
 
   const cronSecret = process.env.CRON_SECRET;
-  if (cronSecret && request.headers.authorization !== `Bearer ${cronSecret}`) {
+  if (!cronSecret) {
+    return response.status(503).json({ message: "서버 인증 설정이 필요합니다." });
+  }
+  if (request.headers.authorization !== `Bearer ${cronSecret}`) {
     return response.status(401).json({ message: "인증되지 않은 요청입니다." });
   }
 

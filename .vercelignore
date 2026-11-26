@@ -1,0 +1,15 @@
+# Only runtime assets and server functions belong in the deployment.
+.git/
+.env*
+.vercel/
+node_modules/
+supabase/
+tests/
+**/*.md
+**/*.sql
+**/*.pem
+**/*.key
+**/*.map
+config.example.js
+B-Module/
+33.*/

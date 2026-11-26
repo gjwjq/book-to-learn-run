@@ -1,3 +1,11 @@
 .env
 .env.local
 .env.*.local
+
+# Server secrets and local tooling
+.env.*
+!.env.example
+.vercel/
+node_modules/
+*.pem
+*.key

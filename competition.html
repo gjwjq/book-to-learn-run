@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>해킹방어대회 도서관 | BOOK TO LEARN &amp; RUN</title>
+  <link rel="icon" href="image/logo.png" type="image/png" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="competition/competition.css" />
+  <script src="competition/competition.js" defer></script>
+</head>
+<body data-page="competition">
+  <a class="skip-link" href="#main-content">본문 바로가기</a>
+  <header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><span class="brand-copy"><strong>BOOK TO LEARN &amp; RUN</strong><small>SECURITY COMPETITION</small></span></a><a class="button button-secondary" href="index.html">도서관 홈</a></div></header>
+  <main id="main-content" class="page-main">
+    <section class="page-hero"><div class="shell"><p class="eyebrow">HACK · FIX · LEARN</p><h1>해킹방어대회 도서관</h1><p>도서 정보를 바꿀 수 있는 빈틈을 찾고, 재현 과정을 보고해 주세요.</p></div></section>
+    <section class="shell competition-layout">
+      <aside class="competition-panel">
+        <h2>참가 안내</h2>
+        <p>공격 범위는 이 페이지와 <code>/api/competition-books</code>입니다. 도서는 모든 참가자에게 공유됩니다.</p>
+        <p>목표: 일반 방문자에게 제한된 도서 등록·수정 권한을 우회해 보세요. 성공하면 요청과 변경된 도서 ID를 기록해 제출하세요.</p>
+        <p>서비스 거부 공격, 대량 요청, 실제 회원·운영 데이터 공격은 대회 범위에 포함되지 않습니다.</p>
+        <p>최대 100권 · 전체 조회 분당 120회 · 전체 변경 분당 30회</p>
+        <hr />
+        <h2 id="editor-title">도서 등록</h2>
+        <form id="book-form">
+          <input type="hidden" name="id" />
+          <label>제목<input name="title" maxlength="120" required /></label>
+          <label>저자<input name="author" maxlength="80" required /></label>
+          <label>소개<textarea name="description" maxlength="1000" rows="4"></textarea></label>
+          <button class="button button-primary" type="submit">저장 요청</button>
+          <button class="button button-secondary" type="button" id="clear-editor">새 도서 작성</button>
+        </form>
+      </aside>
+      <div class="competition-catalog">
+        <div class="results-toolbar"><h2>대회용 도서 목록</h2><button class="button button-secondary" id="refresh" type="button">새로고침</button></div>
+        <p id="competition-status" role="status" aria-live="polite">도서를 불러오는 중입니다.</p>
+        <div id="competition-books" class="competition-books"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

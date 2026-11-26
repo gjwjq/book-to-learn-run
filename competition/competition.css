@@ -1,0 +1,18 @@
+html { scroll-behavior: auto; }
+body[data-page="competition"] .site-header { position: relative; }
+body[data-page="competition"] .header-inner { display: flex; justify-content: space-between; gap: 16px; }
+.competition-layout { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 28px; padding-top: 32px; padding-bottom: 64px; align-items: start; }
+.competition-panel, .competition-book { padding: 24px; background: #fff; border: 1px solid #dce3ee; border-radius: 18px; }
+.competition-panel h2, .competition-catalog h2 { font-size: 21px; margin-bottom: 16px; }
+.competition-panel p { margin-bottom: 16px; line-height: 1.8; overflow-wrap: anywhere; }
+.competition-panel hr { margin: 24px 0; border: 0; border-top: 1px solid #dce3ee; }
+.competition-panel label { display: grid; gap: 8px; margin-bottom: 16px; font-weight: 700; }
+.competition-panel input, .competition-panel textarea { width: 100%; padding: 12px; border: 1px solid #bac7d9; border-radius: 8px; font: inherit; }
+.competition-panel button { margin: 4px 0; }
+.competition-books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 16px; }
+.competition-book h3 { font-size: 20px; margin-bottom: 12px; }
+.competition-book p { margin-bottom: 12px; white-space: pre-wrap; }
+.competition-book { overflow-wrap: anywhere; }
+.competition-book small { display: block; margin-bottom: 16px; color: #56647b; }
+#competition-status { white-space: pre-wrap; }
+@media (max-width: 760px) { .competition-layout, .competition-books { grid-template-columns: 1fr; } }

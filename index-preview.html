@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="북투런 이달의 추천도서 UI 미리보기" />
+    <title>이달의 추천도서 | 북투런 UI 미리보기</title>
+    <link rel="stylesheet" href="monthly-book-carousel.css" />
+    <script src="monthly-book-carousel.js" defer></script>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f6f3eb;
+        --ink: #1e3028;
+        --muted: #536159;
+        --line: #d6d6c8;
+        --accent: #9b3d32;
+        --sans: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+        --serif: "Noto Serif KR", "AppleMyungjo", "Batang", Georgia, serif;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+
+      body {
+        min-width: 280px;
+        margin: 0;
+        border-top: 5px solid var(--ink);
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1, h2, p { margin: 0; }
+      a { color: inherit; }
+      button { font: inherit; color: inherit; }
+      button, a { -webkit-tap-highlight-color: transparent; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+
+      .wrap {
+        width: min(100% - clamp(40px, 10vw, 152px), 1264px);
+        margin-inline: auto;
+      }
+
+      .site-header { border-bottom: 1px solid var(--line); }
+
+      .header-inner {
+        min-height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        flex: none;
+        text-decoration: none;
+      }
+
+      .wordmark-icon {
+        position: relative;
+        width: 36px;
+        height: 36px;
+        background: var(--ink);
+        border-radius: 50%;
+      }
+
+      .wordmark-icon::before, .wordmark-icon::after {
+        content: "";
+        position: absolute;
+        top: 11px;
+        width: 9px;
+        height: 13px;
+        border: 1.5px solid var(--paper);
+      }
+
+      .wordmark-icon::before {
+        left: 9px;
+        border-radius: 1px 3px 0 1px;
+        transform: skewY(11deg);
+      }
+
+      .wordmark-icon::after {
+        right: 9px;
+        border-radius: 3px 1px 1px 0;
+        transform: skewY(-11deg);
+      }
+
+      .wordmark-text { display: grid; gap: 2px; }
+      .wordmark-text strong { font-size: 1.15rem; letter-spacing: -.06em; }
+      .wordmark-text small { font-size: .75rem; font-weight: 600; letter-spacing: .06em; }
+
+      .main-nav {
+        display: flex;
+        align-items: center;
+        gap: clamp(22px, 4vw, 54px);
+        align-self: stretch;
+      }
+
+      .main-nav a {
+        display: flex;
+        align-items: center;
+        padding: 3px 0 0;
+        border-bottom: 2px solid transparent;
+        color: var(--muted);
+        font-size: .91rem;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .main-nav a:hover, .main-nav [aria-current] {
+        border-bottom-color: var(--accent);
+        color: var(--ink);
+      }
+
+      .main-nav [aria-current] { font-weight: 750; }
+
+      .home-link {
+        padding-block: 10px;
+        font-size: .875rem;
+        text-underline-offset: 5px;
+        white-space: nowrap;
+      }
+
+      .home-link:hover, .text-link:hover { color: var(--accent); }
+
+      .editorial {
+        display: grid;
+        grid-template-columns: 1fr minmax(235px, 27%);
+        align-items: end;
+        gap: clamp(28px, 6vw, 86px);
+        padding-block: clamp(27px, 2.45vw, 42px) clamp(19px, 1.55vw, 24px);
+      }
+
+      .issue {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin-bottom: 11px;
+        color: var(--accent);
+        font-size: .875rem;
+        font-weight: 750;
+      }
+
+      .issue::before { content: ""; width: 25px; height: 1px; background: currentColor; }
+
+      h1 {
+        font-family: var(--serif);
+        font-size: clamp(2.7rem, 5.55vw, 4.9rem);
+        font-weight: 700;
+        letter-spacing: -.095em;
+        line-height: 1.12;
+        text-wrap: balance;
+      }
+
+      .intro {
+        margin-top: clamp(11px, 1.2vw, 17px);
+        color: var(--muted);
+        font-size: clamp(1rem, 1.33vw, 1.15rem);
+        line-height: 1.65;
+        word-break: keep-all;
+      }
+
+      .spotlight {
+        min-width: 0;
+        min-height: 142px;
+        padding: 1px 0 1px 22px;
+        border-left: 1px solid var(--line);
+      }
+
+      .spotlight-label {
+        color: var(--accent);
+        font-size: .8125rem;
+        font-weight: 750;
+      }
+
+      .spotlight h2 {
+        margin-top: 8px;
+        font-family: var(--serif);
+        font-size: clamp(1.2rem, 1.8vw, 1.65rem);
+        line-height: 1.3;
+        letter-spacing: -.06em;
+        word-break: keep-all;
+      }
+
+      .spotlight-meta {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: .875rem;
+      }
+
+      .text-link {
+        display: inline-block;
+        margin-top: 11px;
+        font-size: .875rem;
+        font-weight: 720;
+        text-underline-offset: 4px;
+      }
+
+      .site-footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding-block: 19px 24px;
+        color: var(--muted);
+        font-size: .8125rem;
+        line-height: 1.5;
+      }
+
+      @media (max-width: 780px) {
+        .main-nav { gap: 20px; }
+        .editorial { grid-template-columns: 1fr minmax(195px, 34%); gap: 19px; }
+        .spotlight { padding-left: 14px; }
+      }
+
+      @media (max-width: 585px) {
+        .header-inner { min-height: 62px; gap: 12px; }
+        .main-nav { display: none; }
+        .wordmark-text small { font-size: .7rem; }
+        .editorial { display: block; padding-block: 29px 19px; }
+        h1 { font-size: clamp(2.4rem, 9.6vw, 3.65rem); }
+        .issue { margin-bottom: 9px; }
+        .intro { margin-top: 10px; }
+        .spotlight {
+          display: grid;
+          align-items: baseline;
+          grid-template-columns: auto 1fr;
+          column-gap: 9px;
+          min-height: 0;
+          margin-top: 17px;
+          padding-top: 10px;
+          padding-left: 0;
+          border-left: 0;
+          border-top: 1px solid var(--line);
+        }
+        .spotlight h2 {
+          margin-top: 0;
+          overflow: hidden;
+          font-size: 1.05rem;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .spotlight-meta { grid-column: 2; margin-top: 2px; font-size: .8125rem; }
+        .spotlight .text-link { grid-column: 2; justify-self: start; margin-top: 5px; }
+        .site-footer { padding-block: 13px 15px; }
+      }
+
+      @media (max-width: 345px) {
+        .wordmark-text small { display: none; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="wordmark" href="index-preview.html" aria-label="북투런 미리보기 홈">
+          <span class="wordmark-icon" aria-hidden="true"></span>
+          <span class="wordmark-text">
+            <strong>북투런</strong>
+            <small>BOOK TO LEARN &amp; RUN</small>
+          </span>
+        </a>
+        <nav class="main-nav" aria-label="주요 메뉴">
+          <a href="#monthly-books" aria-current="page">이달의 추천</a>
+          <a href="search.html">도서 검색</a>
+          <a href="reading-room.html">열람실 예약</a>
+        </nav>
+        <a class="home-link" href="index.html">기존 홈으로</a>
+      </div>
+    </header>
+
+    <main class="wrap" id="monthly-books" aria-labelledby="monthly-title">
+      <div class="editorial">
+        <div>
+          <p class="issue"><time datetime="2026-12">2026년 12월</time></p>
+          <h1 id="monthly-title">이달의 추천도서</h1>
+          <p class="intro">한 해의 끝에서, 마음을 데우는 여섯 권을 골랐어요.</p>
+        </div>
+        <aside class="spotlight" aria-labelledby="book-spotlight-title">
+          <p class="spotlight-label">지금 펼쳐볼 책</p>
+          <h2 id="book-spotlight-title">커피 한잔 할까요?</h2>
+          <p class="spotlight-meta" id="book-spotlight-meta">허영만 · 만화</p>
+          <a class="text-link" id="book-search-link" href="search.html?q=커피%20한잔%20할까요%3F">이 책 검색하기</a>
+        </aside>
+      </div>
+
+      <div class="monthly-carousel monthly-carousel-preview" id="preview-recommendations"></div>
+    </main>
+
+    <footer class="wrap site-footer">
+      <span>BOOK TO LEARN &amp; RUN</span>
+      <span>포트폴리오 UI 미리보기</span>
+    </footer>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const books = [
+          {
+            title: "나에게 나다움을 주기로 했다",
+            author: "고정욱",
+            category: "청소년 에세이",
+            shortDescription: "나다움을 찾아가는 다섯 가지 마음 습관.",
+            thumbnail: "추천도서/추천도서1.jpg",
+            coverRatio: 458 / 690,
+          },
+          {
+            title: "커피 한잔 할까요?",
+            author: "허영만",
+            category: "만화",
+            shortDescription: "작은 카페에서 커피 한 잔으로 이어지는 사람들의 이야기.",
+            thumbnail: "추천도서/추천도서6.jpg",
+            coverRatio: 458 / 650,
+          },
+          {
+            title: "사랑 한 꼬집을 넣으면",
+            author: "배리 팀스",
+            category: "그림책",
+            shortDescription: "일상에 사랑 한 꼬집을 더하는 다정한 그림책.",
+            thumbnail: "추천도서/추천도서3.jpg",
+            coverRatio: 458 / 536,
+          },
+          {
+            title: "두더지의 여름",
+            author: "김상근",
+            category: "그림책",
+            shortDescription: "새 친구와 함께 바다를 찾아가는 여름휴가.",
+            thumbnail: "추천도서/추천도서7.jpg",
+            coverRatio: 500 / 554,
+          },
+          {
+            title: "여름이 반짝",
+            author: "김수빈",
+            category: "어린이 문학",
+            shortDescription: "친구를 잃은 아이들이 함께 슬픔을 건너는 여름 이야기.",
+            thumbnail: "추천도서/추천도서2.jpg",
+            coverRatio: 458 / 659,
+          },
+          {
+            title: "정말 정말 소리 지르고 싶어!",
+            author: "사이먼 필립",
+            category: "그림책",
+            shortDescription: "속상하고 답답할 때, 내 마음을 표현하는 방법.",
+            thumbnail: "추천도서/추천도서4.jpg",
+            coverRatio: 200 / 236,
+          },
+        ];
+        const container = document.getElementById("preview-recommendations");
+        const title = document.getElementById("book-spotlight-title");
+        const meta = document.getElementById("book-spotlight-meta");
+        const search = document.getElementById("book-search-link");
+        const getHref = (book) => `search.html?q=${encodeURIComponent(book.title)}`;
+
+        mountMonthlyBookCarousel(container, books, {
+          getHref,
+          onSelect(book) {
+            title.textContent = book.title;
+            meta.textContent = `${book.author} · ${book.category}`;
+            search.href = getHref(book);
+          },
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -7,9 +7,11 @@
     <title>BOOK TO LEARN &amp; RUN</title>
     <link rel="icon" href="image/logo.png" type="image/png" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="monthly-book-carousel.css" />
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.113.0" defer></script>
     <script src="config.js" defer></script>
     <script src="supabase-client.js" defer></script>
+    <script src="monthly-book-carousel.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body data-page="home">
@@ -107,13 +109,15 @@
         </div>
       </section>
 
-      <section class="section featured-section">
+      <section class="section featured-section" id="monthly-recommendations" aria-labelledby="monthly-recommendations-title">
         <div class="shell">
           <div class="section-heading">
-            <div><p class="eyebrow">CURATOR'S PICK</p><h2>지금, 함께 읽고 싶은 책</h2><p>배움이 다음 행동으로 이어지는 책을 골랐어요.</p></div>
-            <a class="text-link" href="search.html">전체 도서 보기 <span>→</span></a>
+            <h2 id="monthly-recommendations-title">이달의 추천도서</h2>
+            <a class="text-link" href="search.html">전체 도서 보기</a>
           </div>
-          <div class="book-grid featured-grid" id="featured-books" aria-live="polite"></div>
+          <div class="monthly-carousel" id="home-monthly-carousel" aria-busy="true">
+            <p role="status">추천도서를 불러오는 중입니다.</p>
+          </div>
         </div>
       </section>
 

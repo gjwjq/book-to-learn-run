@@ -234,6 +234,8 @@ function createBookDetailUrl(bookId) {
   const params = new URLSearchParams({ id: String(bookId || "") });
   if (getCurrentPage() === "search") {
     params.set("from", getCurrentRelativeUrl());
+  } else if (getCurrentPage() === "home") {
+    params.set("from", "index.html#monthly-recommendations");
   } else if (getCurrentPage() === "detail") {
     const returnUrl = getBookDetailReturnUrl();
     if (returnUrl !== "search.html") params.set("from", returnUrl);
@@ -243,6 +245,7 @@ function createBookDetailUrl(bookId) {
 
 function getBookDetailReturnUrl() {
   const candidate = String(getQueryParam("from") || "").trim();
+  if (candidate === "index.html#monthly-recommendations") return candidate;
   return /^search\.html(?:[?#].*)?$/.test(candidate) ? candidate : "search.html";
 }
 
@@ -495,10 +498,7 @@ function sortBooks(books, sortOption = "default") {
 }
 
 function renderBookCards(books, target = null) {
-  const container =
-    target ||
-    document.getElementById("search-results") ||
-    document.getElementById("featured-books");
+  const container = target || document.getElementById("search-results");
   if (!container) return;
   container.innerHTML = books.map(createBookCardMarkup).join("");
 }
@@ -1684,26 +1684,59 @@ function refreshRenderedCards() {
   });
 }
 
-function initHomePage() {
-  const preferredFeaturedBooks = [
-    getBookById("book-001"),
-    getBookById("book-008"),
-    getBookById("book-010"),
-    getBookById("book-016"),
-  ].filter(Boolean);
-  const featuredBooks = [...preferredFeaturedBooks];
-  getBooks().forEach((book) => {
-    if (featuredBooks.length < 4 && !featuredBooks.some((featured) => featured.id === book.id)) {
-      featuredBooks.push(book);
+function resolveDefaultMonthlyRecommendations(books) {
+  const editions = [
+    ["book-kakao-9791170614043", "투명한 나선", "히가시노 게이고", "북다"],
+    ["book-kakao-9788931480351", "2026 이기적 프로그래밍기능사 실기 기본서", "임승현", "영진닷컴"],
+    ["book-kakao-9788931479737", "2026 이기적 프로그래밍기능사 필기 기본서", "김흥식", "영진닷컴"],
+    ["book-kakao-9788937443848", "이방인", "알베르 카뮈", "민음사"],
+    ["book-kakao-9788984054295", "가난을 핑계로 꿈을 버리지 마라", "정은혜", "더난출판사"],
+    ["book-kakao-9788937460777", "1984", "조지 오웰", "민음사"],
+  ];
+  return editions.map(([id, title, author, publisher]) => (
+    books.find((book) => book.id === id)
+    || books.find((book) => normalizeBookIdentity(book.title, book.author) === normalizeBookIdentity(title, author)
+      && String(book.publisher || "").trim() === publisher)
+  )).filter(Boolean);
+}
+
+async function renderHomeMonthlyRecommendations() {
+  const container = document.getElementById("home-monthly-carousel");
+  if (!container) return;
+  const books = getBooks();
+  let recommendations = resolveDefaultMonthlyRecommendations(books);
+  if (books.length) {
+    try {
+      const { data, error } = await window.btlrSupabase
+        .from("monthly_recommendations")
+        .select("book_id")
+        .order("position");
+      if (error && !["42P01", "PGRST205"].includes(error.code)) throw error;
+      if (data?.length) {
+        const byId = new Map(books.map((book) => [book.id, book]));
+        recommendations = data.map(({ book_id }) => byId.get(book_id)).filter(Boolean);
+      }
+    } catch (error) {
+      console.warn("저장된 추천도서를 불러오지 못했습니다.", error.message);
     }
-  });
-  renderBookCards(featuredBooks, document.getElementById("featured-books"));
-  const featuredTarget = document.getElementById("featured-books");
-  if (featuredTarget && booksLoadState === "error") {
-    featuredTarget.innerHTML = `<div class="request-empty compact"><strong>추천 도서를 불러오지 못했습니다.</strong><p>${escapeHTML(booksLoadError)}</p></div>`;
-  } else if (featuredTarget && booksLoadState === "empty") {
-    featuredTarget.innerHTML = '<div class="request-empty compact"><strong>아직 등록된 도서가 없습니다.</strong><p>도서가 등록되면 이곳에 추천 도서가 표시됩니다.</p></div>';
   }
+
+  if (recommendations.length) {
+    mountMonthlyBookCarousel(container, recommendations, {
+      getHref: (book) => createBookDetailUrl(book.id),
+    });
+  } else {
+    const message = container.querySelector("[role='status']");
+    message.textContent = booksLoadState === "error"
+      ? "추천도서를 불러오지 못했습니다."
+      : "등록된 추천도서가 없습니다.";
+    message.classList.add("request-empty", "compact");
+  }
+  container.removeAttribute("aria-busy");
+}
+
+function initHomePage() {
+  renderHomeMonthlyRecommendations();
 
   const availableCount = document.getElementById("available-count");
   if (availableCount) {
@@ -1997,6 +2030,8 @@ function initDetailPage() {
   }
 
   document.title = `${book.title} | BOOK TO LEARN & RUN`;
+  const returnUrl = getBookDetailReturnUrl();
+  const returnsToRecommendations = returnUrl === "index.html#monthly-recommendations";
   const favorite = isFavorite(book.id);
   const loaned = isLoaned(book.id);
   const readyForUser = isBookReadyForCurrentUser(book.id);
@@ -2034,7 +2069,7 @@ function initDetailPage() {
           <button class="button button-secondary favorite-detail ${favorite ? "active" : ""}" type="button" data-action="favorite" data-book-id="${book.id}" aria-pressed="${favorite}">${favorite ? "♥ 찜 취소" : "♡ 찜하기"}</button>
           ${actionButton}
         </div>
-        <a class="back-link" href="${escapeHTML(getBookDetailReturnUrl())}">← 검색 결과로 돌아가기</a>
+        <a class="back-link" href="${escapeHTML(returnUrl)}">← ${returnsToRecommendations ? "이달의 추천도서로 돌아가기" : "검색 결과로 돌아가기"}</a>
       </div>
     </article>
   `;
@@ -2373,7 +2408,7 @@ async function initAdminPage() {
   const adminSection = document.body.dataset.adminSection || "users";
   if (adminSection === "users") await renderAdminUsers();
   if (adminSection === "books") {
-    await Promise.all([renderAdminBooks(), renderAdminBookRequests()]);
+    await Promise.all([renderAdminBooks(), renderAdminBookRequests(), window.initMonthlyRecommendationsAdmin?.()]);
   }
   if (adminSection === "room-reservations") await renderAdminRoomReservations();
   if (adminSection === "inquiries") await renderAdminInquiries();

@@ -7,10 +7,62 @@
     <title>도서 관리 | BOOK TO LEARN &amp; RUN</title>
     <link rel="icon" href="image/logo.png" type="image/png" />
     <link rel="stylesheet" href="style.css" />
+    <style>
+      .monthly-admin-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+      }
+      .monthly-admin-field {
+        display: block;
+        margin: 0 0 8px;
+        color: var(--brown);
+        font-size: .94rem;
+        font-weight: 750;
+      }
+      .monthly-admin-query {
+        width: 100%;
+        min-height: 44px;
+        padding: 9px 12px;
+        border: 1px solid #d2c5b7;
+        border-radius: 9px;
+        background: white;
+      }
+      .monthly-admin-list {
+        display: grid;
+        gap: 8px;
+        margin: 12px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .monthly-admin-list li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        min-width: 0;
+        padding: 10px;
+        border: 1px solid #e5ddd2;
+        border-radius: 8px;
+        background: #faf7f2;
+      }
+      .monthly-admin-list li > div:first-child { flex: 1 1 11rem; min-width: 0; overflow-wrap: anywhere; }
+      .monthly-admin-list small { display: block; margin-top: 3px; color: #6f665e; }
+      .monthly-admin-list .admin-row-actions { flex-wrap: wrap; }
+      .monthly-admin-list button:disabled { opacity: .55; cursor: default; }
+      .monthly-admin-caption { margin: 12px 0; color: #6f665e; font-size: .86rem; }
+      #monthly-recommendations-admin .form-message { margin: 10px 0 0; }
+      #monthly-admin-retry[hidden] { display: none; }
+      @media (max-width: 760px) {
+        .monthly-admin-grid { grid-template-columns: 1fr; }
+      }
+    </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.113.0" defer></script>
     <script src="config.js" defer></script>
     <script src="supabase-client.js" defer></script>
     <script src="app.js" defer></script>
+    <script src="monthly-recommendations-admin.js" defer></script>
   </head>
   <body data-page="admin" data-admin-section="books">
     <a class="skip-link" href="#main-content">본문 바로가기</a>
@@ -28,7 +80,34 @@
         <div class="admin-heading"><p class="eyebrow">ADMINISTRATION · COLLECTION</p><h1>도서 관리</h1><p>도서 요청과 등록, 재고, 정보 수정 및 삭제를 관리합니다.</p></div>
         <p id="admin-page-message" class="form-message" role="alert"></p>
         <div id="admin-content" hidden>
-          <section id="books" class="admin-panel admin-panel-first">
+          <section id="monthly-recommendations-admin" class="admin-panel admin-panel-first" aria-labelledby="monthly-admin-title">
+            <div class="admin-panel-heading">
+              <div>
+                <h2 id="monthly-admin-title">이달의 추천도서</h2>
+                <p>등록된 도서에서 최대 6권을 골라 홈에 표시할 순서를 정하세요.</p>
+              </div>
+            </div>
+            <div class="monthly-admin-grid">
+              <div>
+                <label class="monthly-admin-field" for="monthly-admin-query">등록 도서 검색</label>
+                <input class="monthly-admin-query" id="monthly-admin-query" type="search" placeholder="책 제목 또는 저자" autocomplete="off" disabled />
+                <p class="monthly-admin-caption" id="monthly-admin-results-label" role="status"></p>
+                <ul class="monthly-admin-list" id="monthly-admin-results" aria-label="도서 검색 결과"></ul>
+              </div>
+              <div>
+                <h3 class="monthly-admin-field" id="monthly-admin-selection-heading">홈에 표시할 순서</h3>
+                <ol class="monthly-admin-list" id="monthly-admin-selection" aria-labelledby="monthly-admin-selection-heading"></ol>
+              </div>
+            </div>
+            <div class="admin-book-bulk-toolbar">
+              <span id="monthly-admin-count" role="status"></span>
+              <button id="monthly-admin-retry" class="button button-secondary" type="button" hidden>다시 시도</button>
+              <button id="monthly-admin-reset" class="button button-secondary" type="button" disabled>기본 목록 불러오기</button>
+              <button id="monthly-admin-save" class="button button-primary" type="button" disabled>추천도서 저장</button>
+            </div>
+            <p id="monthly-admin-message" class="form-message" role="status">추천도서를 불러오는 중입니다.</p>
+          </section>
+          <section id="books" class="admin-panel">
             <div class="admin-panel-heading"><div><p class="eyebrow">COLLECTION</p><h2>등록 도서 목록</h2><p>제목이나 저자로 검색한 뒤 바로 수정하거나 삭제할 수 있습니다.</p></div></div>
             <form id="admin-book-filter" class="admin-book-filter" role="search">
               <div class="admin-book-query-field"><label for="admin-book-query">제목·저자 검색</label><input id="admin-book-query" type="search" placeholder="수정하거나 삭제할 책의 제목 또는 저자" autocomplete="off" /></div>

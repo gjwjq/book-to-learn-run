@@ -1980,21 +1980,30 @@ img {
 
 .hero-spotlight {
   grid-area: spotlight;
+  display: grid;
+  align-content: start;
+  justify-items: start;
   width: min(100%, 22rem);
   min-width: 0;
-  padding-block: 3px 7px;
+  /* Reserve one author line, two title lines, two description lines and the link. */
+  min-block-size: 10.5rem;
+  padding-block: .1875rem .4375rem;
 }
 
 .hero-spotlight[hidden] { display: none; }
 
 .hero-spotlight-author {
+  max-inline-size: 100%;
+  overflow: hidden;
   color: #6f5c50;
   font-size: .78rem;
   font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .hero-spotlight h2 {
-  margin-top: 5px;
+  margin-top: .3125rem;
   color: var(--brown);
   font-family: Georgia, "Times New Roman", "Noto Serif KR", serif;
   font-size: clamp(1rem, 1.37vw, 1.2rem);
@@ -2005,11 +2014,12 @@ img {
 }
 
 .hero-spotlight-description {
-  margin-block: 8px 11px;
+  margin-block: .5rem .6875rem;
   color: #493c34;
   font-size: .82rem;
   line-height: 1.55;
   word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .hero-spotlight h2,

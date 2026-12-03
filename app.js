@@ -1724,9 +1724,22 @@ async function renderHomeMonthlyRecommendations() {
   }
 
   if (recommendations.length) {
+    const spotlight = document.getElementById("home-monthly-spotlight");
+    const spotlightAuthor = spotlight.querySelector("[data-spotlight-author]");
+    const spotlightTitle = spotlight.querySelector("[data-spotlight-title]");
+    const spotlightDescription = spotlight.querySelector("[data-spotlight-description]");
+    const spotlightLink = spotlight.querySelector("[data-spotlight-link]");
     mountMonthlyBookCarousel(container, recommendations, {
       getHref: (book) => createBookDetailUrl(book.id),
+      showToolbar: false,
+      onSelect(book) {
+        spotlightAuthor.textContent = book.author;
+        spotlightTitle.textContent = book.title;
+        spotlightDescription.textContent = book.shortDescription;
+        spotlightLink.href = createBookDetailUrl(book.id);
+      },
     });
+    spotlight.hidden = false;
   } else {
     const message = container.querySelector("[role='status']");
     message.textContent = booksLoadState === "error"

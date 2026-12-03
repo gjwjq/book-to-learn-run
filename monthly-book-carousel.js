@@ -1,11 +1,10 @@
 "use strict";
 
-function mountMonthlyBookCarousel(root, books, { getHref, onSelect }) {
+function mountMonthlyBookCarousel(root, books, { getHref, onSelect, showToolbar = true }) {
   if (!root || !books.length) return;
 
   const duration = 5500;
   const compactLayout = window.matchMedia("(max-width: 780px)");
-  const compactHome = root.classList.contains("monthly-carousel-home");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   // Prefer the visible positions when several positions wrap to the same book.
   const offsets = { active: 0, next: 1, prev: -1, after: 2, left: -2, right: 3 };
@@ -19,7 +18,8 @@ function mountMonthlyBookCarousel(root, books, { getHref, onSelect }) {
     <div class="monthly-shelf">
       <div class="monthly-track" role="group" aria-label="추천도서 슬라이드"></div>
     </div>
-    <div class="monthly-carousel-footer">
+    ${showToolbar ? `
+    <div class="monthly-carousel-footer"${books.length === 1 ? " hidden" : ""}>
       <progress class="monthly-progress" aria-label="자동 넘김 진행률" value="0" max="${duration}"></progress>
       <div class="monthly-controls" role="group" aria-label="추천도서 슬라이드 조작">
         <p class="monthly-count" aria-live="off"><strong data-monthly-position></strong> / ${formatIndex(books.length)}</p>
@@ -33,7 +33,7 @@ function mountMonthlyBookCarousel(root, books, { getHref, onSelect }) {
           <span class="monthly-chevron" aria-hidden="true"></span>
         </button>
       </div>
-    </div>
+    </div>` : ""}
     <span class="monthly-announcement" role="status" aria-atomic="true"></span>
   `;
 
@@ -111,7 +111,7 @@ function mountMonthlyBookCarousel(root, books, { getHref, onSelect }) {
   }
 
   function updateSlideAccessibility(focusActive = false) {
-    const compact = compactHome || compactLayout.matches;
+    const compact = compactLayout.matches;
     root.toggleAttribute("data-compact", compact);
     const active = slides[activeIndex];
     const offscreen = slides.filter((slide) => !visibleSlots.includes(slide.dataset.slot)
@@ -164,7 +164,7 @@ function mountMonthlyBookCarousel(root, books, { getHref, onSelect }) {
 
     destinations.forEach(({ slide, slot }) => { slide.dataset.slot = slot; });
     updateSlideAccessibility(focusActive);
-    position.textContent = formatIndex(activeIndex + 1);
+    if (position) position.textContent = formatIndex(activeIndex + 1);
     const book = books[activeIndex];
     onSelect?.(book);
     if (announce) announcement.textContent = `${book.title}, ${books.length}권 중 ${activeIndex + 1}번째`;
@@ -184,7 +184,7 @@ function mountMonthlyBookCarousel(root, books, { getHref, onSelect }) {
     const now = performance.now();
     elapsed = Math.min(duration, elapsed + now - lastFrameAt);
     lastFrameAt = now;
-    progress.value = elapsed;
+    if (progress) progress.value = elapsed;
     timerFrame = requestAnimationFrame(tick);
   }
 
@@ -201,7 +201,7 @@ function mountMonthlyBookCarousel(root, books, { getHref, onSelect }) {
   function move(step, announce = false, focusActive = false) {
     stopClock();
     elapsed = 0;
-    progress.value = 0;
+    if (progress) progress.value = 0;
     activeIndex = wrap(activeIndex + step);
     render(step, announce, focusActive);
     syncPlayback();
@@ -209,21 +209,19 @@ function mountMonthlyBookCarousel(root, books, { getHref, onSelect }) {
 
   function setPlaying(value) {
     playing = value;
-    playback.dataset.playing = String(playing);
-    const label = playing ? "자동 넘김 일시 정지" : "자동 넘김 재생";
-    playback.setAttribute("aria-label", label);
+    if (playback) {
+      playback.dataset.playing = String(playing);
+      playback.setAttribute("aria-label", playing ? "자동 넘김 일시 정지" : "자동 넘김 재생");
+    }
     syncPlayback();
   }
 
   render();
-  if (books.length === 1) {
-    root.querySelector(".monthly-carousel-footer").hidden = true;
-    return;
-  }
+  if (books.length === 1) return;
 
-  previous.addEventListener("click", () => move(-1, true));
-  next.addEventListener("click", () => move(1, true));
-  playback.addEventListener("click", () => setPlaying(!playing));
+  previous?.addEventListener("click", () => move(-1, true));
+  next?.addEventListener("click", () => move(1, true));
+  playback?.addEventListener("click", () => setPlaying(!playing));
 
   root.addEventListener("keydown", (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;

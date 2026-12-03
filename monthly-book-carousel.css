@@ -29,15 +29,10 @@
 }
 
 .monthly-carousel-home {
-  --monthly-cover-height: clamp(144px, 15.4vw, 221px);
-  --monthly-cover-top: 20px;
+  --monthly-cover-height: clamp(152px, min(20vw, 31svh), 247px);
+  --monthly-cover-top: 12px;
   --monthly-caption-height: 8.8rem;
   --monthly-caption-gap: 19px;
-  --monthly-baseline-gap: 10px;
-  --monthly-line: #ded4c6;
-  --monthly-paper: #fbf7f0;
-  --monthly-progress-track: #e9e0d4;
-  --monthly-progress-fill: #c7b9a6;
 }
 
 .monthly-shelf {
@@ -222,12 +217,6 @@
   background: var(--monthly-paper);
 }
 
-.monthly-carousel-home .monthly-carousel-footer {
-  padding-inline: 0;
-  border: 0;
-  background: none;
-}
-
 .monthly-progress {
   appearance: none;
   display: block;
@@ -286,11 +275,6 @@
 .monthly-control:hover { background: #96847016; }
 .monthly-control:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .monthly-control[data-playing] { border-color: transparent; }
-
-.monthly-carousel-home .monthly-control {
-  border: 0;
-  border-radius: 0;
-}
 
 .monthly-chevron {
   width: 8px;

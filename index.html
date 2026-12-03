@@ -43,40 +43,26 @@
       <section class="hero" aria-labelledby="home-title">
         <div class="shell hero-grid">
           <div class="hero-copy">
-            <h1 id="home-title">책 찾기부터<br /><em>대출·예약까지</em></h1>
-            <p class="hero-description">찾는 책이 있는지, 지금 빌릴 수 있는지 확인하세요.</p>
+            <h1 id="home-title">이달의 추천도서</h1>
+            <p class="hero-description">표지를 눌러 책을 살펴보고 대출하거나 예약하세요.</p>
             <form class="hero-search" role="search">
               <label class="sr-only" for="hero-search-input">도서 검색</label>
               <input id="hero-search-input" name="q" type="search" placeholder="제목·저자·키워드" autocomplete="off" />
               <button class="button button-primary" type="submit">책 찾기</button>
             </form>
-            <div class="keyword-row" role="group" aria-label="추천 검색어">
-              <span>추천</span>
-              <button type="button" data-keyword="자기계발">자기계발</button>
-              <button type="button" data-keyword="진로">진로</button>
-              <button type="button" data-keyword="취업">취업</button>
-              <button type="button" data-keyword="소설">소설</button>
-              <button type="button" data-keyword="인문">인문</button>
-              <button type="button" data-keyword="경제">경제</button>
-              <button type="button" data-keyword="IT">IT</button>
-              <button type="button" data-keyword="에세이">에세이</button>
-              <button type="button" data-keyword="만화">만화</button>
-            </div>
             <div class="recent-searches" id="recent-searches" hidden></div>
           </div>
-          <section class="hero-recommendations" id="monthly-recommendations" aria-labelledby="monthly-recommendations-title">
-            <div class="hero-recommendations-heading">
-              <h2 id="monthly-recommendations-title">이달의 추천도서</h2>
-              <a class="text-link" href="search.html">전체 도서 보기</a>
-            </div>
+          <aside id="home-monthly-spotlight" class="hero-spotlight" aria-label="선택 도서" hidden>
+            <p class="hero-spotlight-author" data-spotlight-author></p>
+            <h2 data-spotlight-title></h2>
+            <p class="hero-spotlight-description" data-spotlight-description></p>
+            <a class="text-link" data-spotlight-link>도서 상세 보기</a>
+          </aside>
+          <section class="hero-recommendations" id="monthly-recommendations" aria-label="추천도서 목록">
             <div class="monthly-carousel monthly-carousel-home" id="home-monthly-carousel" aria-busy="true">
               <p role="status">추천도서를 불러오는 중입니다.</p>
             </div>
           </section>
-          <figure class="hero-library">
-            <img src="image/hero-library.jpg" width="1200" height="800" alt="중앙 열람석과 둥근 천장이 있는 도서관 내부" />
-            <figcaption>지금 대출 가능 <strong><span id="available-count">–</span>권</strong></figcaption>
-          </figure>
         </div>
       </section>
 
@@ -87,9 +73,21 @@
           </div>
           <div class="service-grid">
             <a class="service-card" href="search.html"><span class="service-icon">⌕</span><div><strong>통합 도서 검색</strong><small>제목·저자·키워드를 한 번에</small></div><span>→</span></a>
-            <a class="service-card" href="search.html?status=%EB%8C%80%EC%B6%9C%20%EA%B0%80%EB%8A%A5"><span class="service-icon">✓</span><div><strong>대출 가능 도서</strong><small>지금 빌릴 수 있는 책만 보기</small></div><span>→</span></a>
+            <a class="service-card" href="search.html?status=%EB%8C%80%EC%B6%9C%20%EA%B0%80%EB%8A%A5"><span class="service-icon">✓</span><div><strong>대출 가능 도서</strong><small>지금 빌릴 수 있는 도서 <span id="available-count">–</span>권</small></div><span>→</span></a>
             <a class="service-card" href="reading-room.html"><span class="service-icon">⌑</span><div><strong>열람실 예약</strong><small>날짜·시간·좌석 미리 선택</small></div><span>→</span></a>
             <a class="service-card" href="mypage.html"><span class="service-icon">♡</span><div><strong>내 서재</strong><small>찜·대출·예약 현황 관리</small></div><span>→</span></a>
+          </div>
+          <div class="keyword-row" role="group" aria-label="추천 검색어">
+            <span>추천 검색어</span>
+            <button type="button" data-keyword="자기계발">자기계발</button>
+            <button type="button" data-keyword="진로">진로</button>
+            <button type="button" data-keyword="취업">취업</button>
+            <button type="button" data-keyword="소설">소설</button>
+            <button type="button" data-keyword="인문">인문</button>
+            <button type="button" data-keyword="경제">경제</button>
+            <button type="button" data-keyword="IT">IT</button>
+            <button type="button" data-keyword="에세이">에세이</button>
+            <button type="button" data-keyword="만화">만화</button>
           </div>
         </div>
       </section>

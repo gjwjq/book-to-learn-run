@@ -29,7 +29,8 @@
 }
 
 .monthly-carousel-home {
-  --monthly-cover-height: clamp(152px, min(20vw, 31svh), 247px);
+  position: relative;
+  --monthly-cover-height: clamp(144px, min(18.5vw, 28.5svh), 227px);
   --monthly-cover-top: 12px;
   --monthly-caption-height: 8.8rem;
   --monthly-caption-gap: 19px;
@@ -194,7 +195,17 @@
   -webkit-line-clamp: 2;
 }
 
-.monthly-slide:hover .monthly-title { text-decoration: underline; text-underline-offset: 3px; }
+.monthly-carousel-preview .monthly-slide:hover .monthly-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .monthly-carousel-home .monthly-slide:hover:not(:focus-visible) .monthly-jacket {
+    outline: 1px solid #896b55;
+    outline-offset: 3px;
+  }
+}
 
 .monthly-note {
   max-width: 17em;
@@ -208,6 +219,76 @@
   -webkit-line-clamp: 3;
 }
 .monthly-carousel-home .monthly-note { font-size: .8rem; }
+
+.monthly-pagination {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 100%;
+}
+
+.monthly-dot {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.monthly-dot-marker {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9f8b79;
+}
+
+.monthly-dot[aria-current="true"] .monthly-dot-marker {
+  width: 7px;
+  height: 7px;
+  background: #79543e;
+}
+
+.monthly-dot[aria-current="true"] .monthly-dot-marker::before {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  content: "";
+  background: conic-gradient(#79543e var(--monthly-dot-progress, 0%), #cfbeac 0);
+  mask: radial-gradient(transparent 54%, #000 61%);
+}
+
+.monthly-dot:hover:not([aria-current="true"]) .monthly-dot-marker { background: #79543e; }
+.monthly-dot:focus-visible { outline: 1px solid #79543e; outline-offset: -1px; }
+
+.monthly-pagination[data-playing="true"] .monthly-dot[aria-current="true"]:is(:hover, :focus-visible) .monthly-dot-marker,
+.monthly-pagination[data-playing="false"] .monthly-dot[aria-current="true"] .monthly-dot-marker {
+  background: transparent;
+}
+
+.monthly-pagination[data-playing="true"] .monthly-dot[aria-current="true"]:is(:hover, :focus-visible) .monthly-dot-marker::after {
+  position: absolute;
+  inset: 1px;
+  border-inline: 1.5px solid #79543e;
+  content: "";
+}
+
+.monthly-pagination[data-playing="false"] .monthly-dot[aria-current="true"] .monthly-dot-marker::after {
+  position: absolute;
+  inset: 0 auto auto 2px;
+  border-block: 3.5px solid transparent;
+  border-left: 5px solid #79543e;
+  content: "";
+}
 
 .monthly-carousel-footer {
   padding: 10px clamp(12px, 2.2vw, 25px) 7px;
@@ -305,7 +386,8 @@
 
 @media (max-width: 780px) {
   .monthly-carousel-preview { --monthly-cover-height: clamp(195px, 39vw, 258px); }
-  .monthly-carousel-home { --monthly-cover-height: clamp(145px, 31vw, 206px); }
+  .monthly-carousel-home { --monthly-cover-height: clamp(138px, 29vw, 193px); }
+  .monthly-pagination { position: static; }
 }
 
 @media (max-width: 585px) {

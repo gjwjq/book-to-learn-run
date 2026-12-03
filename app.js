@@ -1732,6 +1732,7 @@ async function renderHomeMonthlyRecommendations() {
     mountMonthlyBookCarousel(container, recommendations, {
       getHref: (book) => createBookDetailUrl(book.id),
       showToolbar: false,
+      showPagination: true,
       onSelect(book) {
         spotlightAuthor.textContent = book.author;
         spotlightTitle.textContent = book.title;

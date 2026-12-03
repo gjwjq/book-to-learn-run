@@ -1800,8 +1800,8 @@ img {
     "intro spotlight"
     "recommendations recommendations";
   align-items: start;
-  gap: 10px clamp(25px, 3vw, 48px);
-  padding: clamp(23px, 2.3vw, 33px) clamp(22px, 3.3vw, 48px) 12px;
+  gap: 14px clamp(25px, 3vw, 48px);
+  padding: clamp(26px, 2.75vw, 40px) clamp(26px, 3.9vw, 57px) 23px;
   border: 1px solid #ded6c9;
   background: linear-gradient(90deg, var(--hero-paper) 43%, var(--hero-tint) 43%);
 }
@@ -1826,7 +1826,7 @@ img {
 .hero-copy h1 {
   color: var(--brown);
   font-family: Georgia, "Times New Roman", "Noto Serif KR", serif;
-  font-size: clamp(2rem, 3.6vw, 3.3rem);
+  font-size: clamp(1.9rem, 3.35vw, 3.05rem);
   font-weight: 650;
   line-height: 1.12;
   letter-spacing: -0.055em;
@@ -1842,8 +1842,8 @@ img {
 }
 
 .hero-search {
-  max-width: 405px;
-  min-height: 52px;
+  max-width: 375px;
+  min-height: 49px;
   margin-top: 17px;
   padding: 5px;
   display: flex;
@@ -1865,7 +1865,7 @@ img {
 
 .hero-search .button {
   min-width: 86px;
-  min-height: 40px;
+  min-height: 38px;
   padding-inline: 12px;
   border-radius: 0;
   white-space: nowrap;
@@ -1993,7 +1993,7 @@ img {
   margin-top: 5px;
   color: var(--brown);
   font-family: Georgia, "Times New Roman", "Noto Serif KR", serif;
-  font-size: clamp(1.18rem, 1.85vw, 1.62rem);
+  font-size: clamp(1.15rem, 1.75vw, 1.52rem);
   line-height: 1.25;
   letter-spacing: -.04em;
   word-break: keep-all;
@@ -3722,7 +3722,7 @@ img {
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "intro" "recommendations";
-    padding-block: 24px 12px;
+    padding-block: 27px 22px;
   }
 
   .hero-grid::before {
@@ -3943,7 +3943,7 @@ img {
   }
 
   .hero-grid {
-    padding-block: 24px 12px;
+    padding-block: 26px 21px;
   }
 
   .hero-copy h1 {
@@ -6369,11 +6369,11 @@ img {
 @media (max-width: 600px) {
   body[data-page="home"] .hero-grid {
     gap: 11px;
-    padding: 18px 15px 9px;
+    padding: 21px 17px 17px;
   }
 
   body[data-page="home"] .hero-copy h1 {
-    font-size: clamp(1.65rem, 7vw, 2.05rem);
+    font-size: clamp(1.55rem, 6.7vw, 1.95rem);
     line-height: 1.16;
   }
 

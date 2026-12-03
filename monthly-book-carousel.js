@@ -1,6 +1,6 @@
 "use strict";
 
-function mountMonthlyBookCarousel(root, books, { getHref, onSelect, showToolbar = true }) {
+function mountMonthlyBookCarousel(root, books, { getHref, onSelect, showToolbar = true, showPagination = false }) {
   if (!root || !books.length) return;
 
   const duration = 5500;
@@ -15,6 +15,7 @@ function mountMonthlyBookCarousel(root, books, { getHref, onSelect, showToolbar 
 
   root.dataset.size = String(books.length);
   root.innerHTML = `
+    ${showPagination && books.length > 1 ? '<div class="monthly-pagination" role="group" aria-label="추천도서 선택"></div>' : ""}
     <div class="monthly-shelf">
       <div class="monthly-track" role="group" aria-label="추천도서 슬라이드"></div>
     </div>
@@ -38,6 +39,7 @@ function mountMonthlyBookCarousel(root, books, { getHref, onSelect, showToolbar 
   `;
 
   const track = root.querySelector(".monthly-track");
+  const pagination = root.querySelector(".monthly-pagination");
   const progress = root.querySelector(".monthly-progress");
   const position = root.querySelector("[data-monthly-position]");
   const playback = root.querySelector("[data-monthly-playback]");
@@ -46,6 +48,26 @@ function mountMonthlyBookCarousel(root, books, { getHref, onSelect, showToolbar 
   const announcement = root.querySelector(".monthly-announcement");
   const slides = books.map(createSlide);
   track.append(...slides);
+
+  const dots = pagination ? books.map((_, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "monthly-dot";
+    dot.innerHTML = '<span class="monthly-dot-marker" aria-hidden="true"></span>';
+    dot.addEventListener("click", () => {
+      const distance = index - activeIndex;
+      if (distance === 0) {
+        setPlaying(!playing);
+      } else {
+        const step = Math.abs(distance) > books.length / 2
+          ? distance - Math.sign(distance) * books.length
+          : distance;
+        move(step, true);
+      }
+    });
+    return dot;
+  }) : [];
+  pagination?.append(...dots);
 
   let activeIndex = books.length > 1 ? 1 : 0;
   let playing = books.length > 1 && !reducedMotion.matches;
@@ -164,10 +186,32 @@ function mountMonthlyBookCarousel(root, books, { getHref, onSelect, showToolbar 
 
     destinations.forEach(({ slide, slot }) => { slide.dataset.slot = slot; });
     updateSlideAccessibility(focusActive);
+    updateDots();
     if (position) position.textContent = formatIndex(activeIndex + 1);
     const book = books[activeIndex];
     onSelect?.(book);
     if (announce) announcement.textContent = `${book.title}, ${books.length}권 중 ${activeIndex + 1}번째`;
+  }
+
+  function updateDots() {
+    const keepDotFocus = dots.includes(document.activeElement);
+    const action = playing ? "자동 넘김 일시 정지" : "자동 넘김 재생";
+    dots.forEach((dot, index) => {
+      const selected = index === activeIndex;
+      dot.tabIndex = selected ? 0 : -1;
+      dot.setAttribute("aria-current", String(selected));
+      dot.setAttribute("aria-label", selected ? `${books[index].title} · ${action}` : `${books[index].title} 보기`);
+      dot.title = selected ? action : books[index].title;
+    });
+    if (keepDotFocus && document.activeElement !== dots[activeIndex]) {
+      dots[activeIndex].focus({ preventScroll: true });
+    }
+    if (pagination) pagination.dataset.playing = String(playing);
+  }
+
+  function showElapsed() {
+    if (progress) progress.value = elapsed;
+    if (pagination) pagination.style.setProperty("--monthly-dot-progress", `${elapsed / duration * 100}%`);
   }
 
   function stopClock() {
@@ -184,12 +228,14 @@ function mountMonthlyBookCarousel(root, books, { getHref, onSelect, showToolbar 
     const now = performance.now();
     elapsed = Math.min(duration, elapsed + now - lastFrameAt);
     lastFrameAt = now;
-    if (progress) progress.value = elapsed;
+    showElapsed();
     timerFrame = requestAnimationFrame(tick);
   }
 
   function syncPlayback() {
-    const running = playing && inView && !document.hidden && !hovering && !track.contains(document.activeElement);
+    const focus = document.activeElement;
+    const reading = track.contains(focus) || (dots.includes(focus) && focus.matches(":focus-visible"));
+    const running = playing && inView && !document.hidden && !hovering && !reading;
     if (!running) {
       stopClock();
     } else if (timerFrame === null) {
@@ -201,7 +247,7 @@ function mountMonthlyBookCarousel(root, books, { getHref, onSelect, showToolbar 
   function move(step, announce = false, focusActive = false) {
     stopClock();
     elapsed = 0;
-    if (progress) progress.value = 0;
+    showElapsed();
     activeIndex = wrap(activeIndex + step);
     render(step, announce, focusActive);
     syncPlayback();
@@ -213,6 +259,7 @@ function mountMonthlyBookCarousel(root, books, { getHref, onSelect, showToolbar 
       playback.dataset.playing = String(playing);
       playback.setAttribute("aria-label", playing ? "자동 넘김 일시 정지" : "자동 넘김 재생");
     }
+    updateDots();
     syncPlayback();
   }
 
@@ -233,15 +280,18 @@ function mountMonthlyBookCarousel(root, books, { getHref, onSelect, showToolbar 
   track.addEventListener("click", (event) => {
     if (event.detail > 0 && performance.now() < suppressClickUntil) event.preventDefault();
   });
-  track.addEventListener("pointerenter", (event) => {
-    if (event.pointerType !== "mouse") return;
-    hovering = true;
-    syncPlayback();
-  });
-  track.addEventListener("pointerleave", (event) => {
-    if (event.pointerType !== "mouse") return;
-    hovering = false;
-    syncPlayback();
+  const hoverTargets = pagination ? track.querySelectorAll(".monthly-jacket, .monthly-caption") : [track];
+  hoverTargets.forEach((target) => {
+    target.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "mouse") return;
+      hovering = true;
+      syncPlayback();
+    });
+    target.addEventListener("pointerleave", (event) => {
+      if (event.pointerType !== "mouse") return;
+      hovering = false;
+      syncPlayback();
+    });
   });
   track.addEventListener("pointerdown", (event) => {
     if (!event.isPrimary || event.pointerType === "mouse") return;
@@ -261,6 +311,8 @@ function mountMonthlyBookCarousel(root, books, { getHref, onSelect, showToolbar 
 
   track.addEventListener("focusin", syncPlayback);
   track.addEventListener("focusout", () => queueMicrotask(syncPlayback));
+  pagination?.addEventListener("focusin", syncPlayback);
+  pagination?.addEventListener("focusout", () => queueMicrotask(syncPlayback));
   document.addEventListener("visibilitychange", syncPlayback);
   compactLayout.addEventListener("change", () => updateSlideAccessibility());
   reducedMotion.addEventListener("change", (event) => setPlaying(!event.matches));

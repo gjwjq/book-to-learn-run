@@ -1,5 +1,5 @@
 #monthly-recommendations {
-  scroll-margin-top: var(--header-offset, 100px);
+  scroll-margin-top: 8px;
 }
 
 .monthly-carousel {
@@ -11,6 +11,9 @@
   --monthly-progress-fill: #bdb09d;
   --monthly-cover-height: clamp(205px, 26vw, 315px);
   --monthly-cover-top: 18px;
+  --monthly-caption-height: 9.25rem;
+  --monthly-caption-gap: 27px;
+  --monthly-baseline-gap: 14px;
   --monthly-motion: 600ms cubic-bezier(.23, .75, .25, 1);
   color: var(--monthly-ink);
 }
@@ -25,6 +28,18 @@
   --monthly-cover-height: clamp(228px, min(24vw, 100svh - 460px), 327px);
 }
 
+.monthly-carousel-home {
+  --monthly-cover-height: clamp(144px, 15.4vw, 221px);
+  --monthly-cover-top: 20px;
+  --monthly-caption-height: 8.8rem;
+  --monthly-caption-gap: 19px;
+  --monthly-baseline-gap: 10px;
+  --monthly-line: #ded4c6;
+  --monthly-paper: #fbf7f0;
+  --monthly-progress-track: #e9e0d4;
+  --monthly-progress-fill: #c7b9a6;
+}
+
 .monthly-shelf {
   position: relative;
   isolation: isolate;
@@ -33,6 +48,13 @@
   background: radial-gradient(ellipse at 37% 58%, #f8f2e8, transparent 77%), #eee5d8;
 }
 
+.monthly-carousel-home .monthly-shelf {
+  border: 0;
+  background: none;
+}
+
+.monthly-carousel-home .monthly-shelf::before { display: none; }
+
 .monthly-carousel-preview .monthly-shelf {
   background: radial-gradient(ellipse at 37% 58%, #e9e9d8, transparent 77%), #f1efe5;
 }
@@ -40,7 +62,7 @@
 .monthly-shelf::before {
   position: absolute;
   inset-inline: 4%;
-  top: calc(var(--monthly-cover-top) + var(--monthly-cover-height) + 14px);
+  top: calc(var(--monthly-cover-top) + var(--monthly-cover-height) + var(--monthly-baseline-gap));
   content: "";
   border-top: 1px solid var(--monthly-line);
   pointer-events: none;
@@ -48,7 +70,7 @@
 
 .monthly-track {
   position: relative;
-  height: calc(var(--monthly-cover-height) + var(--monthly-cover-top) + 119px);
+  height: calc(var(--monthly-cover-height) + var(--monthly-cover-top) + var(--monthly-caption-height));
   overflow: hidden;
   touch-action: pan-y;
 }
@@ -81,6 +103,13 @@
   opacity: 0;
   pointer-events: none;
 }
+
+.monthly-carousel[data-compact] .monthly-slide { --scale: .73; width: min(31%, 230px); }
+.monthly-carousel[data-compact] .monthly-slide[data-slot="prev"] { --slot: 17%; }
+.monthly-carousel[data-compact] .monthly-slide[data-slot="active"] { --slot: 50%; --scale: 1; }
+.monthly-carousel[data-compact] .monthly-slide[data-slot="next"] { --slot: 83%; }
+.monthly-carousel[data-compact] .monthly-slide[data-slot="after"] { --slot: 118%; opacity: 0; pointer-events: none; }
+.monthly-carousel[data-compact] .monthly-slide[data-slot="right"] { --slot: 145%; }
 
 .monthly-carousel[data-size="1"] .monthly-slide[data-slot="active"] { --slot: 50%; }
 .monthly-carousel[data-size="2"] .monthly-slide[data-slot="active"] { --slot: 33%; }
@@ -150,7 +179,7 @@
   justify-items: center;
   gap: 5px;
   width: 100%;
-  margin-top: 27px;
+  margin-top: var(--monthly-caption-gap);
   padding-inline: 4px;
   line-height: 1.4;
   word-break: keep-all;
@@ -179,12 +208,24 @@
   -webkit-line-clamp: 2;
 }
 
+.monthly-carousel-home .monthly-title {
+  font-size: clamp(.83rem, 1.16vw, .97rem);
+  -webkit-line-clamp: 3;
+}
+.monthly-carousel-home .monthly-note { font-size: .8rem; }
+
 .monthly-carousel-footer {
   padding: 10px clamp(12px, 2.2vw, 25px) 7px;
   border: 1px solid var(--monthly-line);
   border-top: 0;
   border-radius: 0 0 4px 4px;
   background: var(--monthly-paper);
+}
+
+.monthly-carousel-home .monthly-carousel-footer {
+  padding-inline: 0;
+  border: 0;
+  background: none;
 }
 
 .monthly-progress {
@@ -246,6 +287,11 @@
 .monthly-control:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .monthly-control[data-playing] { border-color: transparent; }
 
+.monthly-carousel-home .monthly-control {
+  border: 0;
+  border-radius: 0;
+}
+
 .monthly-chevron {
   width: 8px;
   height: 8px;
@@ -274,24 +320,17 @@
 .monthly-carousel [hidden] { display: none; }
 
 @media (max-width: 780px) {
-  .monthly-carousel { --monthly-cover-height: clamp(195px, 39vw, 258px); }
-  .monthly-slide { --scale: .73; width: min(33%, 230px); }
-  .monthly-slide[data-slot="prev"] { --slot: 16%; }
-  .monthly-slide[data-slot="active"] { --slot: 50%; }
-  .monthly-slide[data-slot="next"] { --slot: 84%; }
-  .monthly-slide[data-slot="after"] { --slot: 118%; opacity: 0; pointer-events: none; }
-  .monthly-slide[data-slot="right"] { --slot: 145%; }
+  .monthly-carousel-preview { --monthly-cover-height: clamp(195px, 39vw, 258px); }
+  .monthly-carousel-home { --monthly-cover-height: clamp(145px, 31vw, 206px); }
 }
 
 @media (max-width: 585px) {
-  .monthly-carousel { --monthly-cover-height: clamp(154px, 54vw, 226px); }
-  .monthly-slide { --scale: .7; width: 37%; }
-  .monthly-slide[data-slot="prev"] { --slot: 16%; }
-  .monthly-slide[data-slot="next"] { --slot: 84%; }
-  .monthly-track { height: calc(var(--monthly-cover-height) + var(--monthly-cover-top) + 128px); }
-  .monthly-caption { width: 88%; padding: 0; }
-  .monthly-slide[data-slot="active"] .monthly-caption { width: 100%; }
+  .monthly-carousel-preview { --monthly-cover-height: clamp(154px, 54vw, 226px); }
+  .monthly-carousel-home { --monthly-caption-height: 9.1rem; --monthly-cover-top: 15px; }
+  .monthly-carousel[data-compact] .monthly-slide { --scale: .7; width: 31.5%; }
+  .monthly-caption { padding-inline: 2px; }
   .monthly-note { font-size: .75rem; -webkit-line-clamp: 3; }
+  .monthly-carousel-home .monthly-note { font-size: .75rem; }
   .monthly-control { width: 44px; min-height: 44px; }
 }
 

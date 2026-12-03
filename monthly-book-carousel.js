@@ -5,6 +5,7 @@ function mountMonthlyBookCarousel(root, books, { getHref, onSelect }) {
 
   const duration = 5500;
   const compactLayout = window.matchMedia("(max-width: 780px)");
+  const compactHome = root.classList.contains("monthly-carousel-home");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   // Prefer the visible positions when several positions wrap to the same book.
   const offsets = { active: 0, next: 1, prev: -1, after: 2, left: -2, right: 3 };
@@ -81,7 +82,8 @@ function mountMonthlyBookCarousel(root, books, { getHref, onSelect }) {
       jacket.replaceChildren(fallback);
     }
 
-    if (book.thumbnail) {
+    const coverSource = book.recommendationCover || book.thumbnail;
+    if (coverSource) {
       const cover = document.createElement("img");
       cover.alt = "";
       cover.draggable = false;
@@ -92,8 +94,15 @@ function mountMonthlyBookCarousel(root, books, { getHref, onSelect }) {
           jacket.style.setProperty("--cover-ratio", cover.naturalWidth / cover.naturalHeight);
         }
       }, { once: true });
-      cover.addEventListener("error", showFallback, { once: true });
-      cover.src = book.thumbnail;
+      cover.addEventListener("error", () => {
+        if (book.recommendationCover && book.thumbnail && book.thumbnail !== coverSource) {
+          cover.addEventListener("error", showFallback, { once: true });
+          cover.src = book.thumbnail;
+        } else {
+          showFallback();
+        }
+      }, { once: true });
+      cover.src = coverSource;
       jacket.append(cover);
     } else {
       showFallback();
@@ -102,9 +111,11 @@ function mountMonthlyBookCarousel(root, books, { getHref, onSelect }) {
   }
 
   function updateSlideAccessibility(focusActive = false) {
+    const compact = compactHome || compactLayout.matches;
+    root.toggleAttribute("data-compact", compact);
     const active = slides[activeIndex];
     const offscreen = slides.filter((slide) => !visibleSlots.includes(slide.dataset.slot)
-      || (compactLayout.matches && slide.dataset.slot === "after"));
+      || (compact && slide.dataset.slot === "after"));
     if (focusActive || offscreen.includes(document.activeElement)) {
       active.removeAttribute("aria-hidden");
       active.tabIndex = 0;

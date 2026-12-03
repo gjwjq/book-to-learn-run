@@ -61,5 +61,5 @@ test('public runtime source has no embedded private key or personal contact', ()
     assert.ok(!/sb_secret_|AIza[0-9A-Za-z_-]{30,}|-----BEGIN .*PRIVATE KEY-----/.test(source), `private key pattern in ${file}`);
     assert.ok(!/PRIMARY_ADMIN_EMAIL|tel:010-/.test(source), `personal contact in ${file}`);
   }
-  assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8')).public, false);
+  assert.ok(!Object.hasOwn(JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8')), 'public'));
 });

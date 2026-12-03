@@ -40,16 +40,15 @@
     </header>
 
     <main id="main-content">
-      <section class="hero">
+      <section class="hero" aria-labelledby="home-title">
         <div class="shell hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">READ · LEARN · RUN</p>
-            <h1>도서 검색부터 예약까지,<br /><em>모바일에서<br /><span class="hero-phrase">한 번에</span></em></h1>
-            <p class="hero-description">흩어진 도서관 정보를 한 곳에 모았습니다. 원하는 책의 보유 여부와 대출 상태를 확인하고, 다음 독서까지 가볍게 이어가세요.</p>
+            <h1 id="home-title">책 찾기부터<br /><em>대출·예약까지</em></h1>
+            <p class="hero-description">찾는 책이 있는지, 지금 빌릴 수 있는지 확인하세요.</p>
             <form class="hero-search" role="search">
               <label class="sr-only" for="hero-search-input">도서 검색</label>
-              <input id="hero-search-input" name="q" type="search" placeholder="오늘은 어떤 책을 찾고 있나요?" autocomplete="off" />
-              <button class="button button-primary" type="submit">책 찾기 <span aria-hidden="true">→</span></button>
+              <input id="hero-search-input" name="q" type="search" placeholder="제목·저자·키워드" autocomplete="off" />
+              <button class="button button-primary" type="submit">책 찾기</button>
             </form>
             <div class="keyword-row" role="group" aria-label="추천 검색어">
               <span>추천</span>
@@ -65,11 +64,19 @@
             </div>
             <div class="recent-searches" id="recent-searches" hidden></div>
           </div>
-          <div class="hero-visual" role="img" aria-label="책과 독서 공간을 표현한 이미지">
-            <div class="hero-image"></div>
-            <div class="floating-card floating-card-top"><span>오늘의 발견</span><strong>새로운 관점을<br />만나는 가장 빠른 길</strong></div>
-            <div class="floating-card floating-card-bottom"><b id="available-count">0</b><span>권의 도서를<br />지금 바로 대출 가능</span></div>
-          </div>
+          <section class="hero-recommendations" id="monthly-recommendations" aria-labelledby="monthly-recommendations-title">
+            <div class="hero-recommendations-heading">
+              <h2 id="monthly-recommendations-title">이달의 추천도서</h2>
+              <a class="text-link" href="search.html">전체 도서 보기</a>
+            </div>
+            <div class="monthly-carousel monthly-carousel-home" id="home-monthly-carousel" aria-busy="true">
+              <p role="status">추천도서를 불러오는 중입니다.</p>
+            </div>
+          </section>
+          <figure class="hero-library">
+            <img src="image/hero-library.jpg" width="1200" height="800" alt="중앙 열람석과 둥근 천장이 있는 도서관 내부" />
+            <figcaption>지금 대출 가능 <strong><span id="available-count">–</span>권</strong></figcaption>
+          </figure>
         </div>
       </section>
 
@@ -105,18 +112,6 @@
               <p id="user-book-search-message" class="form-message" role="alert"></p>
               <div id="user-book-search-results" class="user-request-results home-request-results" aria-live="polite"></div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section featured-section" id="monthly-recommendations" aria-labelledby="monthly-recommendations-title">
-        <div class="shell">
-          <div class="section-heading">
-            <h2 id="monthly-recommendations-title">이달의 추천도서</h2>
-            <a class="text-link" href="search.html">전체 도서 보기</a>
-          </div>
-          <div class="monthly-carousel" id="home-monthly-carousel" aria-busy="true">
-            <p role="status">추천도서를 불러오는 중입니다.</p>
           </div>
         </div>
       </section>

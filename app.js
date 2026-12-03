@@ -1686,18 +1686,20 @@ function refreshRenderedCards() {
 
 function resolveDefaultMonthlyRecommendations(books) {
   const editions = [
-    ["book-kakao-9791170614043", "투명한 나선", "히가시노 게이고", "북다"],
-    ["book-kakao-9788931480351", "2026 이기적 프로그래밍기능사 실기 기본서", "임승현", "영진닷컴"],
-    ["book-kakao-9788931479737", "2026 이기적 프로그래밍기능사 필기 기본서", "김흥식", "영진닷컴"],
-    ["book-kakao-9788937443848", "이방인", "알베르 카뮈", "민음사"],
-    ["book-kakao-9788984054295", "가난을 핑계로 꿈을 버리지 마라", "정은혜", "더난출판사"],
-    ["book-kakao-9788937460777", "1984", "조지 오웰", "민음사"],
+    ["9791170614043", "투명한 나선", "히가시노 게이고", "북다", "한 살인 사건이 물리학자 유가와의 과거를 드러내는 추리소설."],
+    ["9788931480351", "2026 이기적 프로그래밍기능사 실기 기본서", "임승현", "영진닷컴", "프로그래밍기능사 실기 핵심 개념과 문제 풀이를 담은 수험서."],
+    ["9788931479737", "2026 이기적 프로그래밍기능사 필기 기본서", "김흥식", "영진닷컴", "프로그래밍기능사 필기 시험의 핵심 이론을 정리한 수험서."],
+    ["9788937443848", "이방인", "알베르 카뮈", "민음사", "뫼르소의 시선으로 인간의 실존과 부조리를 그린 소설."],
+    ["9788984054295", "가난을 핑계로 꿈을 버리지 마라", "정은혜", "더난출판사", "가난을 딛고 재정 컨설턴트가 된 저자의 이야기."],
+    ["9788937460777", "1984", "조지 오웰", "민음사", "감시가 일상이 된 사회에서 자유를 찾아가는 디스토피아 소설."],
   ];
-  return editions.map(([id, title, author, publisher]) => (
-    books.find((book) => book.id === id)
-    || books.find((book) => normalizeBookIdentity(book.title, book.author) === normalizeBookIdentity(title, author)
-      && String(book.publisher || "").trim() === publisher)
-  )).filter(Boolean);
+  return editions.flatMap(([isbn, title, author, publisher, shortDescription]) => {
+    const book = books.find((candidate) => candidate.id === `book-kakao-${isbn}`)
+      || books.find((candidate) => normalizeBookIdentity(candidate.title, candidate.author) === normalizeBookIdentity(title, author)
+        && String(candidate.publisher || "").trim() === publisher);
+    if (!book) return [];
+    return [{ ...book, shortDescription, recommendationCover: `image/monthly-covers/${isbn}.webp` }];
+  });
 }
 
 async function renderHomeMonthlyRecommendations() {
@@ -1713,7 +1715,7 @@ async function renderHomeMonthlyRecommendations() {
         .order("position");
       if (error && !["42P01", "PGRST205"].includes(error.code)) throw error;
       if (data?.length) {
-        const byId = new Map(books.map((book) => [book.id, book]));
+        const byId = new Map([...books, ...recommendations].map((book) => [book.id, book]));
         recommendations = data.map(({ book_id }) => byId.get(book_id)).filter(Boolean);
       }
     } catch (error) {

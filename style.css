@@ -1801,7 +1801,8 @@ img {
     "recommendations recommendations";
   align-items: start;
   gap: 14px clamp(25px, 3vw, 48px);
-  padding: clamp(26px, 2.75vw, 40px) clamp(26px, 3.9vw, 57px) 23px;
+  padding: calc(clamp(26px, 2.75vw, 40px) + 24px)
+    calc(clamp(26px, 3.9vw, 57px) + 24px) 47px;
   border: 1px solid #ded6c9;
   background: linear-gradient(90deg, var(--hero-paper) 43%, var(--hero-tint) 43%);
 }
@@ -1826,7 +1827,7 @@ img {
 .hero-copy h1 {
   color: var(--brown);
   font-family: Georgia, "Times New Roman", "Noto Serif KR", serif;
-  font-size: clamp(1.9rem, 3.35vw, 3.05rem);
+  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
   font-weight: 650;
   line-height: 1.12;
   letter-spacing: -0.055em;
@@ -1834,24 +1835,26 @@ img {
 }
 
 .hero-description {
-  margin-top: 13px;
+  margin-top: 11px;
   color: var(--muted);
-  font-size: .92rem;
+  font-size: .84rem;
   line-height: 1.6;
   word-break: keep-all;
 }
 
 .hero-search {
-  max-width: 375px;
-  min-height: 49px;
-  margin-top: 17px;
-  padding: 5px;
+  max-width: 310px;
+  min-height: 42px;
+  margin-top: 14px;
+  padding: 4px;
   display: flex;
   overflow: hidden;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 0;
 }
+
+.hero-search:focus-within { border-color: var(--brown-soft); }
 
 .hero-search input {
   min-width: 0;
@@ -1860,14 +1863,15 @@ img {
   background: transparent;
   border: 0;
   outline: 0;
-  font-size: 0.94rem;
+  font-size: .82rem;
 }
 
 .hero-search .button {
-  min-width: 86px;
-  min-height: 38px;
-  padding-inline: 12px;
+  min-width: 70px;
+  min-height: 32px;
+  padding-inline: 10px;
   border-radius: 0;
+  font-size: .79rem;
   white-space: nowrap;
 }
 
@@ -1976,7 +1980,7 @@ img {
 
 .hero-spotlight {
   grid-area: spotlight;
-  width: min(100%, 25rem);
+  width: min(100%, 22rem);
   min-width: 0;
   padding-block: 3px 7px;
 }
@@ -1985,7 +1989,7 @@ img {
 
 .hero-spotlight-author {
   color: #6f5c50;
-  font-size: .85rem;
+  font-size: .78rem;
   font-weight: 650;
 }
 
@@ -1993,7 +1997,7 @@ img {
   margin-top: 5px;
   color: var(--brown);
   font-family: Georgia, "Times New Roman", "Noto Serif KR", serif;
-  font-size: clamp(1.15rem, 1.75vw, 1.52rem);
+  font-size: clamp(1rem, 1.37vw, 1.2rem);
   line-height: 1.25;
   letter-spacing: -.04em;
   word-break: keep-all;
@@ -2003,7 +2007,7 @@ img {
 .hero-spotlight-description {
   margin-block: 8px 11px;
   color: #493c34;
-  font-size: .88rem;
+  font-size: .82rem;
   line-height: 1.55;
   word-break: keep-all;
 }
@@ -2019,6 +2023,7 @@ img {
 .hero-spotlight .text-link {
   display: inline-block;
   padding-bottom: 2px;
+  font-size: .76rem;
 }
 
 .hero-recommendations {
@@ -3722,7 +3727,8 @@ img {
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "intro" "recommendations";
-    padding-block: 27px 22px;
+    padding-block: 51px 46px;
+    padding-inline: clamp(33px, 6.3vw, 56px);
   }
 
   .hero-grid::before {
@@ -3943,21 +3949,21 @@ img {
   }
 
   .hero-grid {
-    padding-block: 26px 21px;
+    padding-block: 48px 43px;
   }
 
   .hero-copy h1 {
-    font-size: clamp(1.9rem, 6.5vw, 2.35rem);
+    font-size: clamp(1.45rem, 5.7vw, 1.68rem);
     line-height: 1.18;
   }
 
   .hero-description {
-    font-size: 0.86rem;
+    font-size: .82rem;
   }
 
   .hero-search {
     height: auto;
-    padding: 6px;
+    padding: 4px;
   }
 
   .hero-search input {
@@ -3966,8 +3972,8 @@ img {
   }
 
   .hero-search .button {
-    min-width: 88px;
-    padding-inline: 12px;
+    min-width: 70px;
+    padding-inline: 10px;
     font-size: 0.78rem;
   }
 
@@ -6369,36 +6375,36 @@ img {
 @media (max-width: 600px) {
   body[data-page="home"] .hero-grid {
     gap: 11px;
-    padding: 21px 17px 17px;
+    padding: 45px clamp(25px, 7vw, 41px) 41px;
   }
 
   body[data-page="home"] .hero-copy h1 {
-    font-size: clamp(1.55rem, 6.7vw, 1.95rem);
+    font-size: clamp(1.35rem, 5.7vw, 1.68rem);
     line-height: 1.16;
   }
 
   body[data-page="home"] .hero-description {
     margin-top: 9px;
-    font-size: 0.84rem;
+    font-size: .81rem;
     line-height: 1.65;
   }
 
   body[data-page="home"] .hero-search {
-    min-height: 46px;
+    min-height: 42px;
     margin-top: 12px;
-    padding: 5px;
+    padding: 4px;
   }
 
   body[data-page="home"] .hero-search input {
-    min-height: 38px;
-    font-size: 0.72rem;
+    min-height: 32px;
+    font-size: .78rem;
   }
 
   body[data-page="home"] .hero-search .button {
-    min-width: 78px;
-    min-height: 38px;
-    padding-inline: 10px;
-    font-size: 0.7rem;
+    min-width: 66px;
+    min-height: 32px;
+    padding-inline: 9px;
+    font-size: .75rem;
   }
 
   body[data-page="home"] .keyword-row {

@@ -202,8 +202,7 @@
 
 @media (hover: hover) {
   .monthly-carousel-home .monthly-slide:hover:not(:focus-visible) .monthly-jacket {
-    outline: 1px solid #896b55;
-    outline-offset: 3px;
+    box-shadow: 2px 7px 13px #3024184d, 8px 19px 29px -8px #30241859;
   }
 }
 

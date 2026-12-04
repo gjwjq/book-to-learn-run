@@ -68,4 +68,4 @@ supabase/migrations/20260724_book_addition_requests.sql
 
 ## 해킹방어대회
 
-`/competition.html`에 도서 등록·수정 권한 우회 실습을 위한 대회 도서관을 추가했습니다. 새 Supabase 프로젝트와 별도 서버 환경변수가 필요하며 기본값은 비활성화입니다. 설치, 참가 안내, 방어 전환, 변경 기록 및 초기화는 [대회 운영 안내](competition/README.md)를 참고하세요.
+해킹방어대회 도서관 코드는 저장소에 보관합니다. 페이지, 리소스, API는 Vercel 배포에서 제외됩니다. [대회 운영 안내](competition/README.md)

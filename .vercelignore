@@ -13,3 +13,8 @@ tests/
 config.example.js
 B-Module/
 33.*/
+
+# Keep the competition feature in the repository only.
+/competition.html
+/competition/
+/api/competition-books.js
